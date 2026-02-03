@@ -1,0 +1,64 @@
+# =========================
+# .NET build output
+# =========================
+bin/
+obj/
+
+# =========================
+# IDE / Editor
+# =========================
+.vs/
+.vscode/*
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/tasks.json
+!.vscode/extensions.json
+
+*.user
+*.suo
+*.rsuser
+
+# =========================
+# OS files
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# Logs
+# =========================
+*.log
+
+# =========================
+# ASP.NET Core config
+# =========================
+
+# Environment-specific configs
+**/appsettings.*.json
+!**/appsettings.json
+
+# User secrets
+**/secrets.json
+
+# HTTPS dev certs
+**/*.pfx
+**/*.cer
+
+# =========================
+# .NET local tools
+# =========================
+
+.config/
+!.config/dotnet-tools.json
+
+# =========================
+# Tests / Coverage
+# =========================
+TestResults/
+coverage/
+coverage.*.xml
+
+# =========================
+# Publish output
+# =========================
+publish/
