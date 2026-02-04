@@ -1,3 +1,5 @@
+using aeonAPI.Endpoints.Home;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -12,6 +14,21 @@ var connectionString = DataUtility.GetConnectionString(builder.Configuration);
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseNpgsql(connectionString));
 
+//add indentity endpoints
+builder.Services.AddIdentityApiEndpoints<ApplicationUser>(options =>
+{
+    options.SignIn.RequireConfirmedAccount = false;
+})
+    .AddRoles<IdentityRole>()
+    .AddEntityFrameworkStores<ApplicationDbContext>();
+
+//Admin Policy
+builder.Services.AddAuthorizationBuilder()
+.AddPolicy("AdminOnly", policy => policy.RequireRole("Admin"));
+
+//enable validation for minimal APIs
+builder.Services.AddValidation();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -24,17 +41,14 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();
+app.UseAuthentication();
+app.UseAuthorization();
+var authRouteGroup = app.MapGroup("/api/auth")
+    .WithTags("Admin");
+authRouteGroup.MapIdentityApi<ApplicationUser>();
+
+app.MapHomeEndpoints();
 
 
-app.MapGet("/api/Welcome", () =>
-{
-    var response = new
-    {
-        Message = "Welcome to the AEON Registry API",
-        Version = "1.0.0",
-        TimeOnly = DateTime.Now.ToString("T")
-    };
-    return Results.Ok(response);
-}).WithName("Welcome Message");
 
 app.Run();
